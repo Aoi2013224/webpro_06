@@ -60,6 +60,28 @@
     tbody tr:nth-child(even) {
       background-color: #eaf2fb;
     }
+
+    .id-column {
+      text-align: right;
+    }
+
+    .link {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .link a {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 5px;
+      background-color: #1565c0;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .link a:hover {
+      background-color: #0d47a1;
+    }
   </style>
 </head>
 
@@ -81,17 +103,4 @@
         </thead>
 
         <tbody>
-          <% for (const row of data) { %>
-            <tr>
-              <td><%= row.id %></td>
-              <td><%= row.name %></td>
-              <td><%= row.reading %></td>
-              <td><%= row.area %></td>
-            </tr>
-          <% } %>
-        </tbody>
-      </table>
-    </div>
-  </main>
-</body>
-</html>
+          <% for (const row

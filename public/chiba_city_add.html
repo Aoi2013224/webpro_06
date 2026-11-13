@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+  <title>千葉県の市を追加</title>
+
+  <style>
+    body {
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 20px;
+      font-family: sans-serif;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    form {
+      padding: 25px;
+      border: 1px solid #cccccc;
+      border-radius: 8px;
+    }
+
+    .input-area {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      background-color: #1565c0;
+      color: #ffffff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0d47a1;
+    }
+
+    .link {
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>千葉県の市を追加する</h1>
+
+    <form action="/chiba_city_add" method="get">
+      <div class="input-area">
+        <label for="id">ID</label>
+        <input
+          type="number"
+          name="id"
+          id="id"
+          min="1"
+          required
+        >
+      </div>
+
+      <div class="input-area">
+        <label for="name">市名</label>
+        <input
+          type="text"
+          name="name"
+          id="name"
+          placeholder="例：習志野市"
+          required
+        >
+      </div>
+
+      <div class="input-area">
+        <label for="reading">読み方</label>
+        <input
+          type="text"
+          name="reading"
+          id="reading"
+          placeholder="例：ならしのし"
+          required
+        >
+      </div>
+
+      <div class="input-area">
+        <label for="area">地域</label>
+        <input
+          type="text"
+          name="area"
+          id="area"
+          placeholder="例：葛南地域"
+          required
+        >
+      </div>
+
+      <button type="submit">登録</button>
+    </form>
+
+    <p class="link">
+      <a href="/chiba_cities">市一覧を見る</a>
+    </p>
+  </main>
+</body>
+</html>
