@@ -60,7 +60,7 @@ app.get("/keiyo2", (req, res) => {
 
 // 新規登録画面を表示する
 app.get("/keiyo2/create", (req, res) => {
-  res.redirect("/public/keiyo2_new.html");
+  res.sendFile(__dirname + "/public/keiyo2_new.html");
 });
 
 // 新しい駅を登録する
@@ -110,6 +110,17 @@ app.post("/keiyo2/update/:number", (req, res) => {
   station2[number].change = req.body.change;
   station2[number].passengers = Number(req.body.passengers);
   station2[number].distance = Number(req.body.distance);
+
+  console.log(station2);
+  res.redirect("/keiyo2");
+});
+
+// 駅情報を削除する
+app.get("/keiyo2/delete/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = Number(req.params.number);
+
+  station2.splice(number, 1);
 
   console.log(station2);
   res.redirect("/keiyo2");
