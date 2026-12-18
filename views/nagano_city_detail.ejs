@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>長野県の市の詳細</title>
+  <style>
+    table {
+      border-collapse: collapse;
+    }
+    th, td {
+      border: 1px solid black;
+      padding: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1><%= record.name %>の詳細</h1>
+
+  <p>
+    <a href="/smash">スマブラ</a> |
+    <a href="/training">筋トレ</a> |
+    <a href="/nagano-cities">長野県の市</a>
+  </p>
+
+  <p>
+    人口は<%= populationDate %>現在．
+    出典：
+    <a href="<%= populationSource %>">長野県「市町村別人口・世帯数」</a>
+  </p>
+
+  <table>
+    <tr>
+      <th>市名</th>
+      <td><%= record.name %></td>
+    </tr>
+    <tr>
+      <th>読み</th>
+      <td><%= record.reading %></td>
+    </tr>
+    <tr>
+      <th>人口</th>
+      <td><%= record.population %>人</td>
+    </tr>
+    <tr>
+      <th>名所</th>
+      <td><%= record.landmark %></td>
+    </tr>
+  </table>
+
+  <p><a href="/nagano-cities/edit/<%= record.id %>">編集</a></p>
+
+  <form action="/nagano-cities/delete/<%= record.id %>" method="post">
+    <input type="submit" value="削除">
+  </form>
+
+  <p><a href="/nagano-cities">一覧へ戻る</a></p>
+</body>
+</html>

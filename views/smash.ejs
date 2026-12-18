@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>初代スマブラ キャラクター一覧</title>
+
+  <style>
+    table {
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border: 1px solid black;
+      padding: 8px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>初代スマブラ キャラクター一覧</h1>
+
+  <p>
+    <a href="/smash">スマブラ</a> |
+    <a href="/training">筋トレ</a> |
+    <a href="/nagano-cities">長野県の市</a>
+  </p>
+
+  <p>
+    <a href="/smash/create">キャラクターを追加</a>
+  </p>
+
+  <% if (data.length == 0) { %>
+    <p>登録データはありません．</p>
+  <% } else { %>
+    <table>
+      <tr>
+        <th>キャラクター名</th>
+        <th>出身作品</th>
+        <th>詳細</th>
+      </tr>
+
+      <% for (let record of data) { %>
+        <tr>
+          <td><%= record.name %></td>
+          <td><%= record.origin %></td>
+          <td>
+            <a href="/smash/<%= record.id %>">詳細を見る</a>
+          </td>
+        </tr>
+      <% } %>
+    </table>
+  <% } %>
+</body>
+</html>
+

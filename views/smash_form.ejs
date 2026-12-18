@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>初代スマブラ キャラクターの追加・編集</title>
+</head>
+
+<body>
+  <% if (mode == "create") { %>
+    <h1>キャラクターを追加</h1>
+  <% } else { %>
+    <h1>キャラクターを編集</h1>
+  <% } %>
+
+  <p>
+    <a href="/smash">スマブラ</a> |
+    <a href="/training">筋トレ</a> |
+    <a href="/nagano-cities">長野県の市</a>
+  </p>
+
+  <% if (error != "") { %>
+    <p><%= error %></p>
+  <% } %>
+
+  <% if (mode == "create") { %>
+    <form action="/smash" method="post">
+  <% } else { %>
+    <form action="/smash/update/<%= record.id %>" method="post">
+  <% } %>
+
+    <p>
+      <label for="name">キャラクター名</label>
+      <input type="text" name="name" id="name"
+             value="<%= record.name || '' %>" required>
+    </p>
+
+    <p>
+      <label for="origin">出身作品</label>
+      <input type="text" name="origin" id="origin"
+             value="<%= record.origin || '' %>" required>
+    </p>
+
+    <p>
+      <label for="bSpecial">Bボタン</label>
+      <input type="text" name="bSpecial" id="bSpecial"
+             value="<%= record.bSpecial || '' %>" required>
+    </p>
+
+    <p>
+      <label for="upSpecial">上B</label>
+      <input type="text" name="upSpecial" id="upSpecial"
+             value="<%= record.upSpecial || '' %>" required>
+    </p>
+
+    <p>
+      <label for="downSpecial">下B</label>
+      <input type="text" name="downSpecial" id="downSpecial"
+             value="<%= record.downSpecial || '' %>" required>
+    </p>
+
+    <p>複数ある場合は「、」で区切ってください．通常攻撃は含めません．</p>
+
+    <p>
+      <% if (mode == "create") { %>
+        <input type="submit" value="追加する">
+      <% } else { %>
+        <input type="submit" value="更新する">
+      <% } %>
+    </p>
+  </form>
+
+  <p>
+    <a href="/smash">キャンセル</a>
+  </p>
+</body>
+</html>

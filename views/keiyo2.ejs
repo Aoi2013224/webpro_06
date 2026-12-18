@@ -12,6 +12,7 @@
       <th>ID</th>
       <th>駅コード</th>
       <th>駅名</th>
+      <th>操作</th>
     </tr>
 
     <% let number = 0; %>
@@ -23,6 +24,16 @@
         <td>
           <a href="/keiyo2/<%= number %>">
             <%= row.name %>
+          </a>
+        </td>
+        <td>
+          <a href="/keiyo2/edit/<%= number %>">編集</a>
+
+          <a
+            href="/keiyo2/delete/<%= number %>"
+            onclick="return confirm('この駅を削除しますか？');"
+          >
+            削除
           </a>
         </td>
       </tr>

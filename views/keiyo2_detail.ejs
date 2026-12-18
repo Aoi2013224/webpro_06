@@ -47,7 +47,14 @@
   <p>
     <a href="/keiyo2/edit/<%= id %>">編集する</a>
   </p>
-
+<p>
+  <a
+    href="/keiyo2/delete/<%= id %>"
+    onclick="return confirm('この駅を削除しますか？');"
+  >
+    この駅を削除する
+  </a>
+</p>
   <p>
     <a href="/keiyo2">駅一覧に戻る</a>
   </p>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>長野県の市の追加・編集</title>
+</head>
+<body>
+  <% if (mode == "create") { %>
+    <h1>市を追加</h1>
+  <% } else { %>
+    <h1>市の情報を編集</h1>
+  <% } %>
+
+  <p>
+    <a href="/smash">スマブラ</a> |
+    <a href="/training">筋トレ</a> |
+    <a href="/nagano-cities">長野県の市</a>
+  </p>
+
+  <% if (error != "") { %>
+    <p><%= error %></p>
+  <% } %>
+
+  <p>
+    人口は<%= populationDate %>現在の数値を入力してください．
+    出典：
+    <a href="<%= populationSource %>">長野県「市町村別人口・世帯数」</a>
+  </p>
+
+  <% if (mode == "create") { %>
+    <form action="/nagano-cities" method="post">
+  <% } else { %>
+    <form action="/nagano-cities/update/<%= record.id %>" method="post">
+  <% } %>
+
+    <p>
+      <label for="name">市名</label>
+      <input type="text" name="name" id="name"
+             value="<%= record.name || '' %>" required>
+    </p>
+
+    <p>
+      <label for="reading">読み</label>
+      <input type="text" name="reading" id="reading"
+             value="<%= record.reading || '' %>" required>
+    </p>
+
+    <p>
+      <label for="population">人口</label>
+      <input type="number" name="population" id="population" min="0"
+             value="<%= record.population || '' %>" required>
+    </p>
+
+    <p>
+      <label for="landmark">名所</label>
+      <input type="text" name="landmark" id="landmark"
+             value="<%= record.landmark || '' %>" required>
+    </p>
+
+    <p>名所が複数ある場合は「、」で区切ってください．</p>
+
+    <p>
+      <% if (mode == "create") { %>
+        <input type="submit" value="追加する">
+      <% } else { %>
+        <input type="submit" value="更新する">
+      <% } %>
+    </p>
+  </form>
+
+  <p><a href="/nagano-cities">キャンセル</a></p>
+</body>
+</html>

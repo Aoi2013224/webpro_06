@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>初代スマブラ</title>
+
+  <style>
+    table {
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border: 1px solid black;
+      padding: 8px;
+    }
+  </style>
+</head>
+
+<body>
+  <h1><%= record.name %>の詳細</h1>
+
+  <table>
+    <tr>
+      <th>キャラクター名</th>
+      <td><%= record.name %></td>
+    </tr>
+    <tr>
+      <th>出身作品</th>
+      <td><%= record.origin %></td>
+    </tr>
+    <tr>
+      <th>Bボタン</th>
+      <td><%= record.bSpecial %></td>
+    </tr>
+    <tr>
+      <th>上B</th>
+      <td><%= record.upSpecial %></td>
+    </tr>
+    <tr>
+      <th>下B</th>
+      <td><%= record.downSpecial %></td>
+    </tr>
+  </table>
+
+  <p>
+    <a href="/smash/edit/<%= record.id %>">編集</a>
+  </p>
+
+  <form action="/smash/delete/<%= record.id %>" method="post">
+    <input type="submit" value="削除">
+  </form>
+
+  <p>
+    <a href="/smash">一覧へ戻る</a>
+  </p>
+</body>
+</html>

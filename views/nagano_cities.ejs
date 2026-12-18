@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>長野県の市一覧</title>
+  <style>
+    table {
+      border-collapse: collapse;
+    }
+    th, td {
+      border: 1px solid black;
+      padding: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>長野県の市一覧</h1>
+
+  <p>
+    <a href="/smash">スマブラ</a> |
+    <a href="/training">筋トレ</a> |
+    <a href="/nagano-cities">長野県の市</a>
+  </p>
+
+  <p><a href="/nagano-cities/create">市を追加</a></p>
+
+  <p>
+    人口は<%= populationDate %>現在．
+    出典：
+    <a href="<%= populationSource %>">長野県「市町村別人口・世帯数」</a>
+  </p>
+
+  <% if (data.length == 0) { %>
+    <p>登録データはありません．</p>
+  <% } else { %>
+    <table>
+      <tr>
+        <th>市名</th>
+        <th>読み</th>
+        <th>人口</th>
+        <th>詳細</th>
+      </tr>
+      <% for (let record of data) { %>
+        <tr>
+          <td><%= record.name %></td>
+          <td><%= record.reading %></td>
+          <td><%= record.population %>人</td>
+          <td><a href="/nagano-cities/<%= record.id %>">詳細を見る</a></td>
+        </tr>
+      <% } %>
+    </table>
+  <% } %>
+</body>
+</html>

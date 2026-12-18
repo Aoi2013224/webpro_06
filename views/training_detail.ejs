@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>筋トレ種目の詳細</title>
+  <style>
+    table {
+      border-collapse: collapse;
+    }
+    th, td {
+      border: 1px solid black;
+      padding: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1><%= record.name %>の詳細</h1>
+
+  <p>
+    <a href="/smash">スマブラ</a> |
+    <a href="/training">筋トレ</a> |
+    <a href="/nagano-cities">長野県の市</a>
+  </p>
+
+  <table>
+    <tr>
+      <th>種目名</th>
+      <td><%= record.name %></td>
+    </tr>
+    <tr>
+      <th>部位</th>
+      <td><%= record.bodyPart %></td>
+    </tr>
+    <tr>
+      <th>回数</th>
+      <td><%= record.reps %>回</td>
+    </tr>
+    <tr>
+      <th>セット数</th>
+      <td><%= record.sets %>セット</td>
+    </tr>
+  </table>
+
+  <p><a href="/training/edit/<%= record.id %>">編集</a></p>
+
+  <form action="/training/delete/<%= record.id %>" method="post">
+    <input type="submit" value="削除">
+  </form>
+
+  <p><a href="/training">一覧へ戻る</a></p>
+</body>
+</html>
