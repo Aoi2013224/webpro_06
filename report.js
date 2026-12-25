@@ -175,7 +175,7 @@ app.post("/smash", (req, res) => {
     return res.render("smash_form", {
       mode: "create",
       record: req.body,
-      error: "すべての項目を入力してください．"
+      error: "すべての項目を入力してください。"
     });
   }
 
@@ -203,7 +203,7 @@ app.post("/smash/update/:id", (req, res) => {
   const index = findIndexById(smash, req.params.id);
 
   if (index < 0) {
-    return res.status(404).send("キャラクターが見つかりません．");
+    return res.status(404).send("キャラクターが見つかりません。");
   }
 
   if (
@@ -218,7 +218,7 @@ app.post("/smash/update/:id", (req, res) => {
     return res.render("smash_form", {
       mode: "edit",
       record: req.body,
-      error: "すべての項目を入力してください．"
+      error: "すべての項目を入力してください。"
     });
   }
 
@@ -257,8 +257,8 @@ app.get("/training/create", (req, res) => {
 app.post("/training", (req, res) => {
   const reps = Number(req.body.reps);
   const sets = Number(req.body.sets);
-  if (req.body.name == "" || (req.body.bodyPart != "足" && req.body.bodyPart != "胸" && req.body.bodyPart != "腕") || reps < 1 || reps % 1 != 0 || sets < 1 || sets % 1 != 0) {
-    return res.render("training_form", { mode: "create", record: req.body, error: "種目名、部位、1以上の整数の回数とセット数を入力してください。" });
+  if (req.body.name == "" || (req.body.bodyPart != "足" && req.body.bodyPart != "胸" && req.body.bodyPart != "腕" && req.body.bodyPart != "背中") || reps < 1 || reps % 1 != 0 || sets < 1 || sets % 1 != 0) {
+    return res.render("training_form", { mode: "create", record: req.body, error: "種目名、部位（足・胸・腕・背中）、1以上の整数の回数とセット数を入力してください。" });
   }
   const id = findNextId(training);
   training.push({ id: id, name: req.body.name, bodyPart: req.body.bodyPart, reps: reps, sets: sets });
@@ -276,9 +276,9 @@ app.post("/training/update/:id", (req, res) => {
   if (index < 0) return res.status(404).send("トレーニングが見つかりません。");
   const reps = Number(req.body.reps);
   const sets = Number(req.body.sets);
-  if (req.body.name == "" || (req.body.bodyPart != "足" && req.body.bodyPart != "胸" && req.body.bodyPart != "腕") || reps < 1 || reps % 1 != 0 || sets < 1 || sets % 1 != 0) {
+  if (req.body.name == "" || (req.body.bodyPart != "足" && req.body.bodyPart != "胸" && req.body.bodyPart != "腕" && req.body.bodyPart != "背中") || reps < 1 || reps % 1 != 0 || sets < 1 || sets % 1 != 0) {
     req.body.id = req.params.id;
-    return res.render("training_form", { mode: "edit", record: req.body, error: "種目名、部位、1以上の整数の回数とセット数を入力してください。" });
+    return res.render("training_form", { mode: "edit", record: req.body, error: "種目名、部位（足・胸・腕・背中）、1以上の整数の回数とセット数を入力してください。" });
   }
   training[index].name = req.body.name;
   training[index].bodyPart = req.body.bodyPart;
@@ -355,6 +355,10 @@ app.get("/nagano-cities/:id", (req, res) => {
 
 app.get("/", (req, res) => {
   res.redirect("/smash");
+});
+
+app.use(function(req, res, next) {
+  res.status(404).send("ページが見つかりません。");
 });
 
 app.listen(8080, () => console.log("Report app listening on port 8080"));

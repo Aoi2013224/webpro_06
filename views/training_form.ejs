@@ -33,20 +33,10 @@
              value="<%= record.name || '' %>" required>
     </p>
 
-    <p>部位を選択してください．</p>
-
     <p>
-      <input type="radio" name="bodyPart" id="leg" value="足"
-        <% if (record.bodyPart == "足") { %>checked<% } %> required>
-      <label for="leg">足</label>
-
-      <input type="radio" name="bodyPart" id="chest" value="胸"
-        <% if (record.bodyPart == "胸") { %>checked<% } %>>
-      <label for="chest">胸</label>
-
-      <input type="radio" name="bodyPart" id="arm" value="腕"
-        <% if (record.bodyPart == "腕") { %>checked<% } %>>
-      <label for="arm">腕</label>
+      <label for="bodyPart">部位</label>
+      <input type="text" name="bodyPart" id="bodyPart"
+             value="<%= record.bodyPart || '' %>" required>
     </p>
 
     <p>
