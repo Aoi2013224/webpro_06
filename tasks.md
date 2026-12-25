@@ -67,13 +67,13 @@
 ## 利用者向けドキュメント
 
 - [x] 初代スマブラを代表システムとして選定する
-- [x] スクリーンショット6枚を撮影・選定し、`images/user-guide/` に整理する
-  - 一覧画面（起動画面）：`smash-list.png`
-  - 詳細画面：`smash-detail.png`
-  - 追加画面：`smash-add.png`
-  - 追加後の一覧画面：`smash-add-after.png`
-  - 削除後の一覧画面：`smash-delete.png`
-  - 編集画面：`smash-edit.png`
+- [x] スクリーンショット6枚を撮影・選定し、`user_photos/` に整理する
+  - 一覧画面（起動画面）：`smash0.png`
+  - 詳細画面：`smash1.png`
+  - 追加画面：`smash4.png`
+  - 追加後の一覧画面：`smash5.png`
+  - 削除後の一覧画面：`smash3.png`
+  - 編集画面：`smash2.png`
 - [x] 概要と使用できる機能を記述する
 - [x] 起動画面、一覧表示、詳細表示、データ追加、データ削除、データ編集の操作手順を画像付きで記述する
 

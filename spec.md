@@ -12,9 +12,9 @@ node report.js
 
 各システムのデータ構造、ページ遷移図、ページ構造およびリソースごとの詳細仕様は、以下の個別仕様書に記載する。
 
-- 初代スマブラシステム（`/smash`）：[初代スマブラ_開発者向け仕様書.md](smash_dev_spec.md)
-- 筋トレシステム（`/training`）：[筋トレ_開発者向け仕様書.md](training_dev_spec.md)
-- 長野県の市システム（`/nagano-cities`）：[長野県の市_開発者向け仕様書.md](nagano_dev_spec.md)
+- 初代スマブラシステム（`/smash`）：[smash_dev_spec.md](smash_dev_spec.md)
+- 筋トレシステム（`/training`）：[training_dev_spec.md](training_dev_spec.md)
+- 長野県の市システム（`/nagano-cities`）：[nagano_dev_spec.md](nagano_dev_spec.md)
 
 ## 共通のデータ管理
 
