@@ -257,8 +257,8 @@ app.get("/training/create", (req, res) => {
 app.post("/training", (req, res) => {
   const reps = Number(req.body.reps);
   const sets = Number(req.body.sets);
-  if (req.body.name == "" || (req.body.bodyPart != "足" && req.body.bodyPart != "胸" && req.body.bodyPart != "腕" && req.body.bodyPart != "背中") || reps < 1 || reps % 1 != 0 || sets < 1 || sets % 1 != 0) {
-    return res.render("training_form", { mode: "create", record: req.body, error: "種目名、部位（足・胸・腕・背中）、1以上の整数の回数とセット数を入力してください。" });
+  if (req.body.name == "" || req.body.bodyPart == "" || reps < 1 || reps % 1 != 0 || sets < 1 || sets % 1 != 0) {
+    return res.render("training_form", { mode: "create", record: req.body, error: "種目名、部位、1以上の整数の回数とセット数を入力してください。" });
   }
   const id = findNextId(training);
   training.push({ id: id, name: req.body.name, bodyPart: req.body.bodyPart, reps: reps, sets: sets });
@@ -276,9 +276,9 @@ app.post("/training/update/:id", (req, res) => {
   if (index < 0) return res.status(404).send("トレーニングが見つかりません。");
   const reps = Number(req.body.reps);
   const sets = Number(req.body.sets);
-  if (req.body.name == "" || (req.body.bodyPart != "足" && req.body.bodyPart != "胸" && req.body.bodyPart != "腕" && req.body.bodyPart != "背中") || reps < 1 || reps % 1 != 0 || sets < 1 || sets % 1 != 0) {
+  if (req.body.name == "" || req.body.bodyPart == "" || reps < 1 || reps % 1 != 0 || sets < 1 || sets % 1 != 0) {
     req.body.id = req.params.id;
-    return res.render("training_form", { mode: "edit", record: req.body, error: "種目名、部位（足・胸・腕・背中）、1以上の整数の回数とセット数を入力してください。" });
+    return res.render("training_form", { mode: "edit", record: req.body, error: "種目名、部位、1以上の整数の回数とセット数を入力してください。" });
   }
   training[index].name = req.body.name;
   training[index].bodyPart = req.body.bodyPart;
