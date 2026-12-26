@@ -155,7 +155,7 @@ function findNextId(data) {
   return nextId;
 }
 
-// 初代スマブラ：一覧、詳細、追加、編集、削除
+// 初代スマブラ：一覧，詳細，追加，編集，削除
 app.get("/smash", (req, res) => {
   res.render("smash", { data: smash });
 });
@@ -175,7 +175,7 @@ app.post("/smash", (req, res) => {
     return res.render("smash_form", {
       mode: "create",
       record: req.body,
-      error: "すべての項目を入力してください。"
+      error: "すべての項目を入力してください．"
     });
   }
 
@@ -195,7 +195,7 @@ app.post("/smash", (req, res) => {
 
 app.get("/smash/edit/:id", (req, res) => {
   const index = findIndexById(smash, req.params.id);
-  if (index < 0) return res.status(404).send("キャラクターが見つかりません。");
+  if (index < 0) return res.status(404).send("キャラクターが見つかりません．");
   res.render("smash_form", { mode: "edit", record: smash[index], error: "" });
 });
 
@@ -203,7 +203,7 @@ app.post("/smash/update/:id", (req, res) => {
   const index = findIndexById(smash, req.params.id);
 
   if (index < 0) {
-    return res.status(404).send("キャラクターが見つかりません。");
+    return res.status(404).send("キャラクターが見つかりません．");
   }
 
   if (
@@ -218,7 +218,7 @@ app.post("/smash/update/:id", (req, res) => {
     return res.render("smash_form", {
       mode: "edit",
       record: req.body,
-      error: "すべての項目を入力してください。"
+      error: "すべての項目を入力してください．"
     });
   }
 
@@ -234,18 +234,18 @@ app.post("/smash/update/:id", (req, res) => {
 
 app.post("/smash/delete/:id", (req, res) => {
   const index = findIndexById(smash, req.params.id);
-  if (index < 0) return res.status(404).send("キャラクターが見つかりません。");
+  if (index < 0) return res.status(404).send("キャラクターが見つかりません．");
   smash.splice(index, 1);
   res.redirect("/smash");
 });
 
 app.get("/smash/:id", (req, res) => {
   const index = findIndexById(smash, req.params.id);
-  if (index < 0) return res.status(404).send("キャラクターが見つかりません。");
+  if (index < 0) return res.status(404).send("キャラクターが見つかりません．");
   res.render("smash_detail", { record: smash[index] });
 });
 
-// 筋トレ：一覧、詳細、追加、編集、削除
+// 筋トレ：一覧，詳細，追加，編集，削除
 app.get("/training", (req, res) => {
   res.render("training", { data: training });
 });
@@ -258,7 +258,7 @@ app.post("/training", (req, res) => {
   const reps = Number(req.body.reps);
   const sets = Number(req.body.sets);
   if (req.body.name == "" || req.body.bodyPart == "" || reps < 1 || reps % 1 != 0 || sets < 1 || sets % 1 != 0) {
-    return res.render("training_form", { mode: "create", record: req.body, error: "種目名、部位、1以上の整数の回数とセット数を入力してください。" });
+    return res.render("training_form", { mode: "create", record: req.body, error: "種目名，部位，1以上の整数の回数とセット数を入力してください．" });
   }
   const id = findNextId(training);
   training.push({ id: id, name: req.body.name, bodyPart: req.body.bodyPart, reps: reps, sets: sets });
@@ -267,18 +267,18 @@ app.post("/training", (req, res) => {
 
 app.get("/training/edit/:id", (req, res) => {
   const index = findIndexById(training, req.params.id);
-  if (index < 0) return res.status(404).send("トレーニングが見つかりません。");
+  if (index < 0) return res.status(404).send("トレーニングが見つかりません．");
   res.render("training_form", { mode: "edit", record: training[index], error: "" });
 });
 
 app.post("/training/update/:id", (req, res) => {
   const index = findIndexById(training, req.params.id);
-  if (index < 0) return res.status(404).send("トレーニングが見つかりません。");
+  if (index < 0) return res.status(404).send("トレーニングが見つかりません．");
   const reps = Number(req.body.reps);
   const sets = Number(req.body.sets);
   if (req.body.name == "" || req.body.bodyPart == "" || reps < 1 || reps % 1 != 0 || sets < 1 || sets % 1 != 0) {
     req.body.id = req.params.id;
-    return res.render("training_form", { mode: "edit", record: req.body, error: "種目名、部位、1以上の整数の回数とセット数を入力してください。" });
+    return res.render("training_form", { mode: "edit", record: req.body, error: "種目名，部位，1以上の整数の回数とセット数を入力してください．" });
   }
   training[index].name = req.body.name;
   training[index].bodyPart = req.body.bodyPart;
@@ -289,18 +289,18 @@ app.post("/training/update/:id", (req, res) => {
 
 app.post("/training/delete/:id", (req, res) => {
   const index = findIndexById(training, req.params.id);
-  if (index < 0) return res.status(404).send("トレーニングが見つかりません。");
+  if (index < 0) return res.status(404).send("トレーニングが見つかりません．");
   training.splice(index, 1);
   res.redirect("/training");
 });
 
 app.get("/training/:id", (req, res) => {
   const index = findIndexById(training, req.params.id);
-  if (index < 0) return res.status(404).send("トレーニングが見つかりません。");
+  if (index < 0) return res.status(404).send("トレーニングが見つかりません．");
   res.render("training_detail", { record: training[index] });
 });
 
-// 長野県の市：一覧、詳細、追加、編集、削除
+// 長野県の市：一覧，詳細，追加，編集，削除
 app.get("/nagano-cities", (req, res) => {
   res.render("nagano_cities", { data: cities, populationDate: populationDate, populationSource: populationSource });
 });
@@ -312,7 +312,7 @@ app.get("/nagano-cities/create", (req, res) => {
 app.post("/nagano-cities", (req, res) => {
   const population = Number(req.body.population);
   if (req.body.name == "" || req.body.reading == "" || req.body.landmark == "" || req.body.population == "" || population < 0 || population % 1 != 0) {
-    return res.render("nagano_city_form", { mode: "create", record: req.body, error: "市名、読み、名所と0以上の整数の人口を入力してください。", populationDate: populationDate, populationSource: populationSource });
+    return res.render("nagano_city_form", { mode: "create", record: req.body, error: "市名，読み，名所と0以上の整数の人口を入力してください．", populationDate: populationDate, populationSource: populationSource });
   }
   const id = findNextId(cities);
   cities.push({ id: id, name: req.body.name, reading: req.body.reading, population: population, landmark: req.body.landmark });
@@ -321,17 +321,17 @@ app.post("/nagano-cities", (req, res) => {
 
 app.get("/nagano-cities/edit/:id", (req, res) => {
   const index = findIndexById(cities, req.params.id);
-  if (index < 0) return res.status(404).send("市の情報が見つかりません。");
+  if (index < 0) return res.status(404).send("市の情報が見つかりません．");
   res.render("nagano_city_form", { mode: "edit", record: cities[index], error: "", populationDate: populationDate, populationSource: populationSource });
 });
 
 app.post("/nagano-cities/update/:id", (req, res) => {
   const index = findIndexById(cities, req.params.id);
-  if (index < 0) return res.status(404).send("市の情報が見つかりません。");
+  if (index < 0) return res.status(404).send("市の情報が見つかりません．");
   const population = Number(req.body.population);
   if (req.body.name == "" || req.body.reading == "" || req.body.landmark == "" || req.body.population == "" || population < 0 || population % 1 != 0) {
     req.body.id = req.params.id;
-    return res.render("nagano_city_form", { mode: "edit", record: req.body, error: "市名、読み、名所と0以上の整数の人口を入力してください。", populationDate: populationDate, populationSource: populationSource });
+    return res.render("nagano_city_form", { mode: "edit", record: req.body, error: "市名，読み，名所と0以上の整数の人口を入力してください．", populationDate: populationDate, populationSource: populationSource });
   }
   cities[index].name = req.body.name;
   cities[index].reading = req.body.reading;
@@ -342,14 +342,14 @@ app.post("/nagano-cities/update/:id", (req, res) => {
 
 app.post("/nagano-cities/delete/:id", (req, res) => {
   const index = findIndexById(cities, req.params.id);
-  if (index < 0) return res.status(404).send("市の情報が見つかりません。");
+  if (index < 0) return res.status(404).send("市の情報が見つかりません．");
   cities.splice(index, 1);
   res.redirect("/nagano-cities");
 });
 
 app.get("/nagano-cities/:id", (req, res) => {
   const index = findIndexById(cities, req.params.id);
-  if (index < 0) return res.status(404).send("市の情報が見つかりません。");
+  if (index < 0) return res.status(404).send("市の情報が見つかりません．");
   res.render("nagano_city_detail", { record: cities[index], populationDate: populationDate, populationSource: populationSource });
 });
 
@@ -358,7 +358,7 @@ app.get("/", (req, res) => {
 });
 
 app.use(function(req, res, next) {
-  res.status(404).send("ページが見つかりません。");
+  res.status(404).send("ページが見つかりません．");
 });
 
 app.listen(8080, () => console.log("Report app listening on port 8080"));
